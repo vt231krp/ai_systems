@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards from notes - local study assistant</title>
+<meta name="description" content="Generate study flashcards from your notes with a local model through the OpenAI-compatible Ollama API.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">Q/A</div>
+    <div>
+      <h1>Flashcards from notes</h1>
+      <p>Local study assistant. Runs on Ollama, stays on your machine.</p>
+    </div>
+  </div>
+  <button id="status" class="status checking" type="button" title="Check the Ollama connection">
+    <span class="dot" aria-hidden="true"></span>
+    <span id="statusText">Checking Ollama...</span>
+  </button>
+</header>
+
+<main class="layout">
+  <!-- Left side: source notes, options, generate action -->
+  <section class="panel" aria-label="Notes and settings">
+    <div class="field">
+      <div class="label-row">
+        <label for="notes">Your notes or a topic</label>
+        <span class="hint">English works best</span>
+      </div>
+      <textarea id="notes" maxlength="6000" spellcheck="false"
+        placeholder="Paste a lecture excerpt, a summary or just a topic. Example: TCP vs UDP, transport layer, three-way handshake..."></textarea>
+      <div class="char-row">
+        <span class="privacy">Facts in the notes are kept. Nothing is sent to the cloud.</span>
+        <span id="charCount" class="counter">0 / 6000</span>
+      </div>
+      <p id="noteWarning" class="inline-warning" hidden>
+        Cyrillic text detected. This 3B model writes unreliable Ukrainian, so cards are generated in English.
+        Check facts against your source.
+      </p>
+      <button id="exampleBtn" class="example-link" type="button">Paste an example about TCP and UDP</button>
+    </div>
+
+    <div class="options">
+      <div class="field">
+        <div class="label-row"><label for="count">Cards</label></div>
+        <select id="count">
+          <option value="4">4 cards</option>
+          <option value="5">5 cards</option>
+          <option value="6" selected>6 cards</option>
+          <option value="8">8 cards</option>
+          <option value="10">10 cards</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <div class="label-row"><label for="level">Level</label></div>
+        <select id="level">
+          <option value="basic" selected>Basic recall</option>
+          <option value="exam">Exam level</option>
+        </select>
+      </div>
+
+      <div class="field wide">
+        <div class="label-row">
+          <label for="temperature">Temperature</label>
+          <span class="hint">0.2 to 0.4 keeps it focused</span>
+        </div>
+        <div class="range-row">
+          <input id="temperature" type="range" min="0.2" max="0.4" step="0.05" value="0.3">
+          <span id="temperatureValue" class="range-value">0.30</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label-row"><label for="maxTokens">Max tokens</label></div>
+        <select id="maxTokens">
+          <option value="300">300 (short)</option>
+          <option value="400" selected>400 (recommended)</option>
+          <option value="500">500 (longer)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="model">Model</label>
+          <button id="refreshModels" class="link-btn" type="button" title="Reload the model list from Ollama">Reload</button>
+        </div>
+        <select id="model" aria-label="Model">
+          <option value="qwen2.5:3b">qwen2.5:3b</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="context-note">
+      Context window: 4096 tokens. Notes are capped at 6000 characters so the prompt always fits.
+      The token cap stops the model from looping.
+    </p>
+
+    <details id="advanced" class="advanced">
+      <summary>Connection settings</summary>
+      <div class="field">
+        <div class="label-row">
+          <label for="server">Server URL</label>
+          <span class="hint">OpenAI-compatible</span>
+        </div>
+        <input id="server" type="url" spellcheck="false" placeholder="http://localhost:11434/v1">
+      </div>
+      <p class="context-note">
+        Default: <code>http://localhost:11434/v1</code>. Change it only if Ollama listens on another host or port.
+      </p>
+    </details>
+
+    <div class="actions">
+      <button id="generateBtn" class="btn primary" type="button">
+        <span class="spinner" id="generateSpinner" hidden></span>
+        <span id="generateLabel">Generate cards</span>
+      </button>
+      <button id="stopBtn" class="btn ghost" type="button" hidden>Stop</button>
+    </div>
+    <p class="kbd-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to generate</p>
+  </section>
+
+  <!-- Right side: streaming progress, errors and the flip-card deck -->
+  <section class="panel" aria-label="Generated deck">
+    <div class="deck-head">
+      <div>
+        <h2>Deck</h2>
+        <p id="deckMeta" class="deck-sub"></p>
+      </div>
+      <div class="deck-tools" id="deckTools" hidden>
+        <button id="studyBtn" class="btn ghost small" type="button">Study</button>
+        <button id="copyBtn" class="btn ghost small" type="button">Copy</button>
+        <button id="exportBtn" class="btn ghost small" type="button">CSV</button>
+        <button id="clearBtn" class="btn danger-ghost small" type="button">Clear</button>
+      </div>
+    </div>
+
+    <div id="progress" class="progress" hidden aria-live="polite">
+      <div class="progress-row">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="progressText">Contacting Ollama...</span>
+        <span id="progressTime" class="progress-time">0.0 s</span>
+      </div>
+      <div class="bar"><div class="bar-fill"></div></div>
+    </div>
+
+    <div id="alert" class="alert" role="alert" hidden></div>
+    <div id="notice" class="notice" role="status" hidden></div>
+
+    <div id="empty" class="empty">
+      <div class="empty-art" aria-hidden="true"><span>Q</span><span>A</span></div>
+      <h2>Turn notes into a deck</h2>
+      <p>
+        Paste a lecture excerpt or a topic, then generate 4 to 10 question and answer cards.
+        Click a card to reveal the answer, or open Study mode and go through the deck.
+      </p>
+    </div>
+
+    <div id="cards" class="cards"></div>
+
+    <details id="rawBox" class="raw-box" hidden>
+      <summary>Show raw model output</summary>
+      <pre id="rawText"></pre>
+    </details>
+  </section>
+</main>
+
+<!-- Full-screen study mode -->
+<div id="study" class="overlay" role="dialog" aria-modal="true" aria-label="Study mode" hidden>
+  <div class="study-box">
+    <div class="study-top">
+      <span id="studyCount" class="study-count">1 / 1</span>
+      <button id="studyClose" class="btn ghost small" type="button">Close</button>
+    </div>
+
+    <div id="studyCard" class="study-card" tabindex="0" role="button" aria-label="Flip the current card">
+      <span id="studyLabel" class="study-label">Question</span>
+      <p id="studyText" class="study-text"></p>
+      <span id="studyHint" class="study-hint">Click or press Space to flip</span>
+    </div>
+
+    <div class="study-nav">
+      <button id="studyPrev" class="btn ghost" type="button">Previous</button>
+      <button id="studyFlip" class="btn primary" type="button">Flip card</button>
+      <button id="studyNext" class="btn ghost" type="button">Next</button>
+    </div>
+
+    <div class="study-progress"><div id="studyBar"></div></div>
+  </div>
+</div>
+
+<script src="scripts/boot-check.js"></script>
+<script type="module" src="scripts/app.js"></script>
+</body>
+</html>
