@@ -18,7 +18,7 @@ export const FALLBACK_MODELS = (process.env.CARDGEN_FALLBACKS ?? "gemini-3.6-fla
   .map((m) => m.trim())
   .filter(Boolean);
 export const THINKING_LEVEL = process.env.CARDGEN_THINKING ?? "low";
-export const PORT = Number(process.env.PORT ?? 8787);
+export const PORT = Number(process.env.PORT ?? 8000);
 
 // Paid-tier estimate, USD per 1M tokens (oriented at Gemini Flash pricing).
 export const PRICE_INPUT = 0.3;

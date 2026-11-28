@@ -18,21 +18,21 @@ cd mkr1/solution
 npm install
 cp .env.example .env        # вписати GEMINI_API_KEY (aistudio.google.com)
 
-npm run dev                 # React (Vite) :5173, API :8787 (proxy /api)
+npm run dev                 # React (Vite) :5173, API :8000 (proxy /api)
 ```
 
 Production:
 
 ```bash
 npm run build
-npm start                   # усе на http://127.0.0.1:8787
+npm start                   # усе на http://127.0.0.1:8000
 ```
 
 ## Скрипти
 
 | Команда | Що робить |
 |---|---|
-| `npm run dev` | Vite + API одночасно (proxy `/api` → 8787) |
+| `npm run dev` | Vite + API одночасно (proxy `/api` → 8000) |
 | `npm run build` / `npm start` | збірка React і запуск Express з `dist/` |
 | `npm test` | 9 тестів валідатора й fallback (vitest) |
 | `npm run typecheck` | `tsc --noEmit` |

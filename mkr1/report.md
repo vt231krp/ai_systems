@@ -2,7 +2,6 @@
 
 **Проєкт: CardGen — фото товару → готова картка українською**
 Автор: Роман Карбівський, ВТ-23-1
-Дедлайн: 01.12.2026
 
 ---
 
@@ -255,9 +254,9 @@ cd mkr1/solution
 npm install
 cp .env.example .env          # вписати GEMINI_API_KEY
 
-npm run dev                   # React (Vite) :5173 + API :8787
+npm run dev                   # React (Vite) :5173 + API :8000
 # або production:
-npm run build && npm start    # усе на http://127.0.0.1:8787
+npm run build && npm start    # усе на http://127.0.0.1:8000
 
 npm test                      # тести валідатора
 
