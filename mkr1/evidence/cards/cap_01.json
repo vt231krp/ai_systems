@@ -1,6 +1,6 @@
 {
   "file": "cap_01.jpg",
-  "photo": "/home/rkarbivskyi/University/ai_systems/mkr1/solution/fixtures/photos/cap_01.jpg",
+  "photo": "cap_01.jpg",
   "attributes": {
     "category": {
       "value": "кепка",

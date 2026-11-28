@@ -1,6 +1,6 @@
 {
   "file": "backpack_03.jpg",
-  "photo": "/home/rkarbivskyi/University/ai_systems/mkr1/solution/fixtures/photos/backpack_03.jpg",
+  "photo": "backpack_03.jpg",
   "attributes": {
     "category": {
       "value": "рюкзак",

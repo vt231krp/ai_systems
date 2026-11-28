@@ -83,7 +83,7 @@ export async function generate(photoPath: string, opts: GenerateOptions = {}): P
 
   const result: CardResult = {
     file: path.basename(photoPath),
-    photo: photoPath,
+    photo: path.basename(photoPath),
     attributes,
     card,
     validation: issues,

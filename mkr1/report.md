@@ -162,7 +162,7 @@ Express API (Node) ── ключ Gemini лишається на сервері
 | Baseline «наївний промпт» на тих самих фото | `evidence/baseline_metrics.json`, `evidence/baseline_cards.csv` |
 | Скріншоти інтерфейсу | `evidence/screenshots/01_index.png`, `02_result.png` |
 | Замір часу й протокол ручного вимірювання | `evidence/timings.md` |
-| Демо-відео (60–90 с, записує автор) | `demo.mp4` |
+| Демо-відео 76 с (1280×720, з озвученням) | `demo.mp4` |
 
 Набір для оцінки — 18 фото, розмічених вручну (`solution/eval/labels.csv`): категорія, колір, стать (де видно), допустимі матеріали, видимий бренд. Розмітка зроблена **до** перегляду результатів моделі.
 
@@ -278,7 +278,7 @@ npm run eval:baseline
 ```
 mkr1/
 ├── report.md
-├── demo.mp4                        # записує автор, 60–90 с
+├── demo.mp4                        # 76 с, озвучене демо
 ├── evidence/
 │   ├── cards.csv, cards/*.json      # 18 згенерованих карток
 │   ├── eval_photos/                 # 18 фото, на яких рахувалася оцінка

@@ -1,6 +1,6 @@
 {
   "file": "demo_tshirt.jpg",
-  "photo": "/home/rkarbivskyi/University/ai_systems/mkr1/solution/fixtures/photos/demo_tshirt.jpg",
+  "photo": "demo_tshirt.jpg",
   "attributes": {
     "category": {
       "value": "футболка",
