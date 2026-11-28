@@ -42,7 +42,7 @@ app.post("/api/generate", upload.single("photo"), async (req, res) => {
   const tmp = path.join(os.tmpdir(), `cardgen-${Date.now()}${suffix}`);
   try {
     await fs.writeFile(tmp, req.file.buffer);
-    const result = await generate(tmp);
+    const result = await generate(tmp, { save: false });
     const mime = suffix.toLowerCase() === ".png" ? "image/png" : "image/jpeg";
     const photoSrc = `data:${mime};base64,${req.file.buffer.toString("base64")}`;
     res.json({ result: { ...result, photo: `${path.parse(tmp).name}${suffix}` }, photoSrc });
