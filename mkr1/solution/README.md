@@ -39,6 +39,7 @@ npm start                   # усе на http://127.0.0.1:8787
 | `npm run eval:gen` | згенерувати картки для всіх фото → `eval/cards.csv` |
 | `npm run eval` | метрики на ручній розмітці → `eval/results.csv`, `metrics.json` |
 | `npm run eval:baseline` | наївний промпт для порівняння |
+| `npm run gen:demo` | згенерувати картки для 6 демо-фото |
 
 ## API
 
@@ -103,6 +104,12 @@ tests/               vitest
 
 ## Дані
 
-Усі фото в репозиторії — з відкритими ліцензіями (Openverse), атрибуція в
-`fixtures/photos_source.csv`. Реальні фото магазину не публікуються: для них є
-`.gitignore` (`private/`, `data/`). Ключ API зберігається лише в `.env`.
+- **18 фото для оцінки** — з відкритими ліцензіями (Openverse), атрибуція в
+  `fixtures/photos_source.csv`.
+- **6 демо-фото** (`demo_*.jpg`) — з таблиці постачальника, яку використовує магазин:
+  <https://docs.google.com/spreadsheets/d/1Z8H9Q8VeWz0_36wuJMj7KpiktvLsEqUWaSsWZ0NCRyw/edit?gid=628516242>.
+  Артикули й прямі посилання — у `fixtures/photos_demo_source.csv`. Це чужі фото,
+  вони потрапляють у публічний репозиторій лише як демонстраційні; для продакшену
+  їх треба замінити на власні.
+- Реальні фото магазину не публікуються: для них є `.gitignore` (`private/`, `data/`).
+- Ключ API зберігається лише в `.env`.

@@ -13,7 +13,8 @@
     "test": "vitest run",
     "eval:gen": "tsx eval/gen.ts",
     "eval": "tsx eval/run_eval.ts",
-    "eval:baseline": "tsx eval/baseline.ts"
+    "eval:baseline": "tsx eval/baseline.ts",
+    "gen:demo": "tsx eval/gen_demo.ts"
   },
   "dependencies": {
     "csv-parse": "^6.1.0",

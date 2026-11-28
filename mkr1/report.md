@@ -126,7 +126,8 @@ Express API (Node) ── ключ Gemini лишається на сервері
 
 ## 5. Дані та приватність
 
-- **У репозиторії** — 18 фото з відкритими ліцензіями (Openverse), атрибуція в `fixtures/photos_source.csv`, і згенеровані з них картки.
+- **У репозиторії** — 18 фото з відкритими ліцензіями (Openverse) для оцінки, атрибуція в `fixtures/photos_source.csv`, і згенеровані з них картки.
+- **Демо-фото** — 6 різних товарів (кросівки, худі, куртка, футболка, рюкзак, шорти) з таблиці постачальника (`fixtures/photos_demo_source.csv`: артикул + пряме посилання). Вони використовуються лише в демонстрації; права належать постачальнику, для продакшену їх треба замінити на власні.
 - **Реальні фото магазину** — тільки локально; у `.gitignore` є `private/` і `data/`.
 - **Ключ API** — у `solution/.env` (у `.gitignore`), у репо є `.env.example` без ключа.
 - Персональних даних рішення не обробляє.
@@ -153,7 +154,8 @@ Express API (Node) ── ключ Gemini лишається на сервері
 
 | Доказ | Файл |
 |---|---|
-| 18 реальних фото з відкритими ліцензіями | `solution/fixtures/photos/` + `evidence/photos_source.csv` |
+| 18 фото для оцінки (відкриті ліцензії) | `solution/fixtures/photos/` + `evidence/photos_source.csv` |
+| 6 демо-фото з таблиці постачальника | `solution/fixtures/photos_demo_source.csv` |
 | 18 згенерованих карток (повний JSON) | `evidence/cards/*.json`, зведення — `evidence/cards.csv` |
 | Лог прогону з часами та помилками | `evidence/runs.log` |
 | Порівняння з ручною розміткою (18 фото) | `evidence/results.csv` |
@@ -161,7 +163,7 @@ Express API (Node) ── ключ Gemini лишається на сервері
 | Baseline «наївний промпт» на тих самих фото | `evidence/baseline_metrics.json`, `evidence/baseline_cards.csv` |
 | Скріншоти інтерфейсу | `evidence/screenshots/01_index.png`, `02_result.png` |
 | Замір часу й протокол ручного вимірювання | `evidence/timings.md` |
-| Демо 61 с | `demo.mp4` |
+| Демо 72 с | `demo.mp4` |
 
 Набір для оцінки — 18 фото, розмічених вручну (`solution/eval/labels.csv`): категорія, колір, стать (де видно), допустимі матеріали, видимий бренд. Розмітка зроблена **до** перегляду результатів моделі.
 
@@ -277,7 +279,7 @@ npm run eval:baseline
 ```
 mkr1/
 ├── report.md
-├── demo.mp4                        # 61 с
+├── demo.mp4                        # 72 с
 ├── evidence/
 │   ├── cards.csv, cards/*.json      # 18 згенерованих карток
 │   ├── results.csv, metrics.json    # оцінка на ручній розмітці
@@ -291,7 +293,8 @@ mkr1/
     ├── src/                         # React: Home, Result, api, styles.css
     ├── server/index.ts              # Express API (Gemini, uploads, demo)
     ├── shared/                      # vision, copywriter, validate, pipeline, export
-    ├── fixtures/photos/             # 18 фото (відкриті ліцензії)
+    ├── fixtures/photos/             # 18 фото для оцінки + 6 демо-фото
+    ├── fixtures/photos_demo_source.csv
     ├── fixtures/cards/              # результати (офлайн-демо)
     ├── eval/                        # labels.csv, gen.ts, run_eval.ts, baseline.ts
     └── tests/

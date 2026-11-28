@@ -11,12 +11,12 @@ const app = express();
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
 
 const DEMO_STEMS = [
-  "white_sneakers_03",
-  "black_sneakers_03",
-  "backpack_02",
-  "cap_01",
-  "hoodie_04",
-  "puffer_jacket_04",
+  "demo_sneakers",
+  "demo_hoodie",
+  "demo_jacket",
+  "demo_tshirt",
+  "demo_backpack",
+  "demo_shorts",
 ];
 
 const DIST = path.join(process.cwd(), "dist");

@@ -145,11 +145,13 @@ export function fallback(_card: Card, attributes: Attributes): Card {
   const pattern = value("pattern");
   const details = (attributes.details ?? []).slice(0, 4);
 
-  let title = [capitalize(category), gender, color].filter(Boolean).join(" ");
+  // comma-separated parts avoid Ukrainian gender/number agreement errors
+  const titleParts = [capitalize(category)];
+  if (gender) titleParts.push(gender);
+  if (color) titleParts.push(`колір ${color}`);
+  let title = titleParts.filter(Boolean).join(", ");
   if (title.length < 30) {
-    title += details.length
-      ? ` з деталями: ${details.slice(0, 2).join(", ")}`
-      : " — практична модель на щодень";
+    title += details.length ? ` — ${details.slice(0, 2).join(", ")}` : " — практична модель на щодень";
   }
   title = title.slice(0, 90);
 
