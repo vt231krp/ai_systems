@@ -3,6 +3,9 @@
 **Фото товару → готова картка українською**: назва, опис, характеристики, SEO-title,
 meta description, alt-тексти, FAQ і CSV-експорт.
 
+React 19 + Vite (UI) та Express (API). Ключ Gemini живе тільки на сервері —
+браузер його не бачить.
+
 Ключовий принцип: **модель пише, але не вирішує**. Vision-модель описує лише те,
 що видно на фото (з впевненістю для кожного поля), LLM пише текст тільки з цих
 фактів, а детермінований валідатор відхиляє вигадані числа, бренди, матеріали й
@@ -12,30 +15,40 @@ meta description, alt-тексти, FAQ і CSV-експорт.
 
 ```bash
 cd mkr1/solution
-uv sync
-cp .env.example .env          # вписати GEMINI_API_KEY (aistudio.google.com)
+npm install
+cp .env.example .env        # вписати GEMINI_API_KEY (aistudio.google.com)
 
-# одна картка
-uv run cardgen one fixtures/photos/backpack_02.jpg
-
-# папка з фото -> CSV
-uv run cardgen batch eval/set --out cards.csv
-
-# веб-інтерфейс
-uv run cardgen serve            # http://127.0.0.1:8000
+npm run dev                 # React (Vite) :5173, API :8787 (proxy /api)
 ```
 
-Приклади: `--json`, `--offline` (працює на збережених картках, без мережі),
-`--no-save`.
-
-## Офлайн-режим
-
-У `fixtures/cards/` лежать 18 уже згенерованих карток. Вони дають змогу
-запустити рішення без API-ключа й без інтернету:
+Production:
 
 ```bash
-uv run cardgen one fixtures/photos/backpack_02.jpg --offline
+npm run build
+npm start                   # усе на http://127.0.0.1:8787
 ```
+
+## Скрипти
+
+| Команда | Що робить |
+|---|---|
+| `npm run dev` | Vite + API одночасно (proxy `/api` → 8787) |
+| `npm run build` / `npm start` | збірка React і запуск Express з `dist/` |
+| `npm test` | 9 тестів валідатора й fallback (vitest) |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run eval:gen` | згенерувати картки для всіх фото → `eval/cards.csv` |
+| `npm run eval` | метрики на ручній розмітці → `eval/results.csv`, `metrics.json` |
+| `npm run eval:baseline` | наївний промпт для порівняння |
+
+## API
+
+| Метод | Шлях | Опис |
+|---|---|---|
+| POST | `/api/generate` | `multipart/form-data`, поле `photo` → картка |
+| GET | `/api/demo/:stem` | готова картка з кешу або генерація для демо-фото |
+| GET | `/api/photos` | список демо-фото |
+| GET | `/photos/:file` | статика фото |
+| GET | `/api/health` | статус і назва моделі |
 
 ## Як це працює
 
@@ -44,10 +57,10 @@ uv run cardgen one fixtures/photos/backpack_02.jpg --offline
      → copy (текст лише з фактів)
      → валідатор (довжини, бренди, числа, матеріали, схожість)
      → retry один раз → fallback (безпечний шаблон)
-     → картка + CSV
+     → картка в UI + CSV
 ```
 
-Правила валідатора (`src/cardgen/validate.py`):
+Правила валідатора (`shared/validate.ts`):
 
 - довжини: title 30–90, опис 350–900, SEO 40–65, meta 130–175;
 - заборонені фрази: «100%», «гарантія», «найкращий», «лікує» тощо;
@@ -59,32 +72,26 @@ uv run cardgen one fixtures/photos/backpack_02.jpg --offline
 
 ## Оцінка
 
-```bash
-uv run python eval/run_eval.py        # метрики на 18 розмічених фото
-uv run python eval/baseline_naive.py  # baseline: один наївний промпт
-uv run pytest -q                      # тести валідатора
-```
-
 Розмітка: `eval/labels.csv` (категорія, колір, стать, допустимі матеріали, бренд).
 Результати: `eval/metrics.json`, `eval/results.csv`.
 
 ## Структура
 
 ```
-src/cardgen/
-  models.py       типи: Attribute, Attributes, Card, CardResult
-  gemini.py       клієнт Gemini (JSON-mode, retry, fallback-моделі)
-  vision.py       фото -> атрибути + confidence
-  copywriter.py   атрибути -> текст картки
-  validate.py     детерміновані перевірки + fallback
-  pipeline.py     оркестрація
-  export.py       CSV
-  cli.py          one / batch / serve
-  web.py          FastAPI + Jinja2
-fixtures/photos/  18 фото з відкритими ліцензіями (атрибуція у photos_source.csv)
-fixtures/cards/   згенеровані картки (офлайн-демо)
-eval/             розмітка, метрики, baseline
-tests/            pytest
+src/                 React: main.tsx, App.tsx, pages/Home, pages/Result, styles.css
+server/index.ts      Express: upload, generate, demo, статика dist
+shared/
+  types.ts           типи Attribute / Card / CardResult
+  gemini.ts          клієнт Gemini (JSON-mode, retry, fallback-моделі)
+  vision.ts          фото -> атрибути + confidence
+  copywriter.ts      атрибути -> текст картки
+  validate.ts        детерміновані перевірки + fallback
+  pipeline.ts        оркестрація
+  exportCsv.ts       CSV
+fixtures/photos/     18 фото з відкритими ліцензіями (атрибуція у photos_source.csv)
+fixtures/cards/      згенеровані картки (офлайн-демо)
+eval/                розмітка, генерація, метрики, baseline
+tests/               vitest
 ```
 
 ## Обмеження
@@ -92,6 +99,7 @@ tests/            pytest
 - Перевірено на 18 фото побутових товарів; інші категорії не тестувалися.
 - Бренд може бути «прочитаний» моделлю з логотипа — потрібен OCR-крок для гарантії.
 - Це чернеткар: фінальний текст варто вичитати перед публікацією.
+- Великі фото не стискаються перед відправкою (можна додати `sharp`, якщо важлива ціна токенів).
 
 ## Дані
 

@@ -1,8 +1,8 @@
 {
   "n": 18,
   "category_accuracy": 0.833,
-  "color_accuracy": 0.944,
-  "cards_without_unsupported_claims": 0.722,
-  "cards_with_unsupported_claims": 5,
-  "format_compliance": 0.056
+  "color_accuracy": 1,
+  "cards_without_unsupported_claims": 0.778,
+  "cards_with_unsupported_claims": 4,
+  "format_compliance": 0.944
 }

@@ -1,24 +1,24 @@
-CardGen batch run — 18 real product photos
-============================================================
+CardGen batch run — 18 product photos (React/Vite + Express, Gemini)
+========================================================================
 
-[01/18] backpack_01.jpg            errors=0  warnings=1  fallback=False  3.59s  $0.00288
-[02/18] backpack_02.jpg            errors=0  warnings=0  fallback=False  3.54s  $0.00301
-[03/18] backpack_03.jpg            errors=0  warnings=0  fallback=False  3.64s  $0.00301
-[04/18] backpack_04.jpg            errors=0  warnings=1  fallback=False  3.23s  $0.00281
-[05/18] backpack_05.jpg            errors=0  warnings=0  fallback=False  3.44s  $0.00296
-[06/18] backpack_06.jpg            errors=0  warnings=0  fallback=False  3.64s  $0.00299
-[07/18] black_sneakers_01.jpg      errors=0  warnings=0  fallback=False  3.25s  $0.00283
-[08/18] black_sneakers_03.jpg      errors=0  warnings=0  fallback=False  3.71s  $0.00308
-[09/18] cap_01.jpg                 errors=0  warnings=0  fallback=False  7.21s  $0.00280
-[10/18] hoodie_01.jpg              errors=0  warnings=1  fallback=False  3.34s  $0.00281
-[11/18] hoodie_04.jpg              errors=0  warnings=0  fallback=False  3.67s  $0.00292
-[12/18] puffer_jacket_04.jpg       errors=0  warnings=0  fallback=False  3.71s  $0.00305
-[13/18] puffer_jacket_05.jpg       errors=0  warnings=0  fallback=False  3.38s  $0.00288
-[14/18] tshirt_03.jpg              errors=0  warnings=0  fallback=False  3.35s  $0.00295
-[15/18] white_sneakers_03.jpg      errors=0  warnings=0  fallback=False  3.27s  $0.00280
-[16/18] white_sneakers_04.jpg      errors=0  warnings=1  fallback=False  7.95s  $0.00293
-[17/18] white_sneakers_05.jpg      errors=0  warnings=0  fallback=False  7.09s  $0.00282
-[18/18] white_sneakers_06.jpg      errors=0  warnings=0  fallback=False  3.14s  $0.00281
+[01/18] backpack_01.jpg            errors=0  warnings=0  fallback=         4.3s  $0.00295
+[02/18] backpack_02.jpg            errors=0  warnings=0  fallback=         6.0s  $0.00302
+[03/18] backpack_03.jpg            errors=0  warnings=0  fallback=         4.0s  $0.00299
+[04/18] backpack_04.jpg            errors=0  warnings=0  fallback=         4.5s  $0.00284
+[05/18] backpack_05.jpg            errors=0  warnings=0  fallback=         3.9s  $0.00289
+[06/18] backpack_06.jpg            errors=0  warnings=0  fallback=         5.2s  $0.00437
+[07/18] black_sneakers_01.jpg      errors=0  warnings=1  fallback=         4.0s  $0.00284
+[08/18] black_sneakers_03.jpg      errors=0  warnings=0  fallback=         3.6s  $0.00293
+[09/18] cap_01.jpg                 errors=0  warnings=0  fallback=         3.9s  $0.00294
+[10/18] hoodie_01.jpg              errors=0  warnings=0  fallback=         3.9s  $0.00284
+[11/18] hoodie_04.jpg              errors=0  warnings=0  fallback=        36.4s  $0.00464
+[12/18] puffer_jacket_04.jpg       errors=0  warnings=1  fallback=         3.7s  $0.00293
+[13/18] puffer_jacket_05.jpg       errors=0  warnings=0  fallback=        31.7s  $0.00298
+[14/18] tshirt_03.jpg              errors=0  warnings=0  fallback=         6.9s  $0.00292
+[15/18] white_sneakers_03.jpg      errors=0  warnings=0  fallback=         4.4s  $0.00278
+[16/18] white_sneakers_04.jpg      errors=0  warnings=0  fallback=         3.9s  $0.00283
+[17/18] white_sneakers_05.jpg      errors=0  warnings=0  fallback=         4.9s  $0.00287
+[18/18] white_sneakers_06.jpg      errors=0  warnings=0  fallback=         4.8s  $0.00284
 
-total model time: 74.2s
-total cost: $0.0523
+total model time: 139.9s
+total cost: $0.0554

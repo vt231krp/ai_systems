@@ -1,16 +1,16 @@
 {
   "n": 18,
   "category_accuracy": 0.944,
-  "color_accuracy": 1.0,
+  "color_accuracy": 1,
   "gender_accuracy_on_determinate": 0.75,
   "gender_overclaim_rate_on_ambiguous": 0.071,
-  "cards_without_unsupported_claims": 1.0,
-  "validator_pass_rate": 1.0,
-  "fallback_rate": 0.0,
-  "uniqueness_mean_jaccard": 0.025,
-  "uniqueness_max_jaccard": 0.162,
-  "mean_time_s": 4.12,
-  "median_time_s": 3.59,
-  "total_cost_usd": 0.0523,
-  "cost_per_card_usd": 0.00291
+  "cards_without_unsupported_claims": 1,
+  "validator_pass_rate": 1,
+  "fallback_rate": 0,
+  "uniqueness_mean_jaccard": 0.017,
+  "uniqueness_max_jaccard": 0.103,
+  "mean_time_s": 7.77,
+  "median_time_s": 4.44,
+  "total_cost_usd": 0.0554,
+  "cost_per_card_usd": 0.00308
 }

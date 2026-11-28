@@ -1,3 +1,5 @@
+node_modules/
+dist/
 .venv/
 __pycache__/
 *.pyc
@@ -6,9 +8,7 @@ __pycache__/
 .env.local
 *.db
 *.sqlite
-dist/
-build/
-*.egg-info/
+*.log
 # never commit private photos or real shop data
 private/
 data/
