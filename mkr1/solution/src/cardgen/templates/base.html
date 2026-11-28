@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CardGen{% endblock %}</title>
+  <style>
+    :root {
+      --paper: #faf9f6; --ink: #16181d; --muted: #6b7280; --line: #e6e3dc;
+      --card: #ffffff; --accent: #0f766e; --accent-soft: #e6f4f1;
+      --ok: #15803d; --warn: #b45309; --bad: #b91c1c;
+      --high: #15803d; --medium: #b45309; --low: #b91c1c; --unknown: #9ca3af;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink);
+      font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 26px; }
+    .logo { font-weight: 800; letter-spacing: -.02em; font-size: 19px; }
+    .logo span { color: var(--accent); }
+    .tag { color: var(--muted); font-size: 13px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .card + .card { margin-top: 14px; }
+    h1 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 6px; }
+    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 10px; }
+    a { color: var(--accent); text-decoration: none; }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--muted); }
+    .drop { border: 1.5px dashed #cfcabf; border-radius: 14px; padding: 26px; text-align: center; background: #fffdf9; }
+    .drop.drag { border-color: var(--accent); background: var(--accent-soft); }
+    .drop input[type=file] { display: none; }
+    .btn { display: inline-block; background: var(--ink); color: #fff; border: 0; border-radius: 10px;
+      padding: 11px 18px; font-weight: 650; font-size: 14px; cursor: pointer; }
+    .btn:hover { background: #000; }
+    .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+    .demo { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; display: block; }
+    .demo img { width: 100%; height: 130px; object-fit: cover; display: block; }
+    .demo span { display: block; padding: 8px 10px; font-size: 12px; color: var(--muted); font-family: var(--mono); }
+    .layout { display: grid; grid-template-columns: 360px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+    .photo { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
+    .sticky { position: sticky; top: 16px; }
+    .title { font-size: 26px; line-height: 1.25; font-weight: 800; letter-spacing: -.02em;
+      margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .desc { white-space: pre-wrap; margin: 14px 0; }
+    .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+    .spec { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+    .spec b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+    .spec span { font-size: 14px; }
+    .field { border-top: 1px solid var(--line); padding: 10px 0; display: grid; grid-template-columns: 110px 1fr auto; gap: 10px; align-items: start; }
+    .field:first-of-type { border-top: 0; }
+    .field .k { color: var(--muted); font-size: 13px; }
+    .field .v { font-size: 14px; }
+    .count { font-family: var(--mono); font-size: 11px; padding: 2px 6px; border-radius: 6px; background: #f3f1ec; color: var(--muted); }
+    .count.ok { background: #e8f5ec; color: var(--ok); }
+    .count.bad { background: #fdecec; color: var(--bad); }
+    .badge { font-family: var(--mono); font-size: 10.5px; padding: 2px 6px; border-radius: 999px; color: #fff; }
+    .b-high { background: var(--high); } .b-medium { background: var(--medium); }
+    .b-low { background: var(--low); } .b-unknown { background: var(--unknown); }
+    .attrs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .attr { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12.5px; background: #fff; }
+    .attr.none { color: var(--unknown); border-style: dashed; }
+    .panel { border-radius: 12px; padding: 12px 14px; font-size: 13px; }
+    .panel.ok { background: #eef7f1; border: 1px solid #cfe8d8; color: #14532d; }
+    .panel.bad { background: #fdf0ef; border: 1px solid #f3d2cf; color: #7f1d1d; }
+    .panel.warn { background: #fdf6e9; border: 1px solid #f0e0bd; color: #713f12; }
+    .panel ul { margin: 6px 0 0; padding-left: 18px; }
+    .copy { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 3px 8px;
+      font-size: 11px; color: var(--muted); cursor: pointer; }
+    .copy:hover { color: var(--ink); border-color: #cfcabf; }
+    .faq summary { cursor: pointer; font-weight: 600; }
+    .meta { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    footer { margin-top: 26px; color: var(--muted); font-size: 12px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .step { border-left: 3px solid var(--accent); padding-left: 12px; }
+    .step b { display: block; font-size: 13px; }
+    .step span { font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="/">Card<span>Gen</span></a>
+      <span class="tag">фото товару → готова картка українською</span>
+    </header>
+    {% block content %}{% endblock %}
+    <footer>CardGen · {{ model if model else "Gemini" }} · детермінований валідатор · без вигаданих характеристик</footer>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

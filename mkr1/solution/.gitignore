@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.env
+.env.local
+*.db
+*.sqlite
+dist/
+build/
+*.egg-info/
+# never commit private photos or real shop data
+private/
+data/
