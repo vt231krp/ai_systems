@@ -4,8 +4,10 @@ import { parse } from "csv-parse/sync";
 import type { CardResult } from "../shared/types";
 
 export const EVAL = path.join(process.cwd(), "eval");
-export const CARDS = path.join(process.cwd(), "fixtures", "cards");
-export const EVAL_PHOTOS = path.join(process.cwd(), "fixtures", "eval_photos");
+export const CARDS = process.env.CARDGEN_CARDS_DIR
+  ? path.resolve(process.env.CARDGEN_CARDS_DIR)
+  : path.join(process.cwd(), "fixtures", "cards");
+export const EVAL_PHOTOS = path.resolve(process.cwd(), "..", "evidence", "eval_photos");
 
 export interface Label {
   file: string;

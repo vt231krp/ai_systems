@@ -4,8 +4,10 @@ import path from "node:path";
 export const ROOT = process.cwd(); // solution/
 export const FIXTURES = path.join(ROOT, "fixtures");
 export const PHOTOS = path.join(FIXTURES, "photos");
-export const EVAL_PHOTOS = path.join(FIXTURES, "eval_photos");
-export const CARDS_DIR = path.join(FIXTURES, "cards");
+export const EVAL_PHOTOS = path.resolve(ROOT, "..", "evidence", "eval_photos");
+export const CARDS_DIR = process.env.CARDGEN_CARDS_DIR
+  ? path.resolve(process.env.CARDGEN_CARDS_DIR)
+  : path.join(FIXTURES, "cards");
 export const EVAL_DIR = path.join(ROOT, "eval");
 
 export const API_KEY = process.env.GEMINI_API_KEY ?? "";

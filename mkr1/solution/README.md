@@ -36,7 +36,7 @@ npm start                   # усе на http://127.0.0.1:8787
 | `npm run build` / `npm start` | збірка React і запуск Express з `dist/` |
 | `npm test` | 9 тестів валідатора й fallback (vitest) |
 | `npm run typecheck` | `tsc --noEmit` |
-| `npm run eval:gen` | згенерувати картки для 18 фото оцінки → `eval/cards.csv` |
+| `npm run eval:gen` | згенерувати картки для 18 фото оцінки → `../evidence/cards` |
 | `npm run eval` | метрики на ручній розмітці → `eval/results.csv`, `metrics.json` |
 | `npm run eval:baseline` | наївний промпт для порівняння |
 | `npm run gen:demo` | згенерувати картки для 6 демо-фото |
@@ -90,8 +90,9 @@ shared/
   pipeline.ts        оркестрація
   exportCsv.ts       CSV
 fixtures/photos/     6 демо-фото (таблиця постачальника)
-fixtures/eval_photos/  18 фото для оцінки (відкриті ліцензії)
-fixtures/cards/      згенеровані картки (офлайн-демо)
+fixtures/cards/      6 демо-карток (офлайн-демо)
+../evidence/eval_photos/  18 фото для оцінки (відкриті ліцензії)
+../evidence/cards/   18 карток для оцінки
 eval/                розмітка, генерація, метрики, baseline
 tests/               vitest
 ```
@@ -106,7 +107,7 @@ tests/               vitest
 ## Дані
 
 - **18 фото для оцінки** — з відкритими ліцензіями (Openverse), лежать у
-  `fixtures/eval_photos/`, атрибуція в `fixtures/photos_source.csv`.
+  `../evidence/eval_photos/`, атрибуція в `fixtures/photos_source.csv`.
 - **6 демо-фото** (`demo_*.jpg`) — з таблиці постачальника, яку використовує магазин:
   <https://docs.google.com/spreadsheets/d/1Z8H9Q8VeWz0_36wuJMj7KpiktvLsEqUWaSsWZ0NCRyw/edit?gid=628516242>.
   Артикули й прямі посилання — у `fixtures/photos_demo_source.csv`. Це чужі фото,

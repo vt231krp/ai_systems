@@ -11,8 +11,8 @@
     "build": "vite build",
     "start": "tsx server/index.ts",
     "test": "vitest run",
-    "eval:gen": "tsx eval/gen.ts",
-    "eval": "tsx eval/run_eval.ts",
+    "eval:gen": "CARDGEN_CARDS_DIR=../evidence/cards tsx eval/gen.ts",
+    "eval": "CARDGEN_CARDS_DIR=../evidence/cards tsx eval/run_eval.ts",
     "eval:baseline": "tsx eval/baseline.ts",
     "gen:demo": "tsx eval/gen_demo.ts"
   },
