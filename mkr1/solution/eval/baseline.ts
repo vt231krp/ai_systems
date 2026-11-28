@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { stringify } from "csv-stringify/sync";
-import { EVAL, PHOTOS, brandsMentioned, categoryFamily, colorFamilies, loadLabels, numbersIn, round, unsupportedMaterial } from "./common";
+import { EVAL, EVAL_PHOTOS, brandsMentioned, categoryFamily, colorFamilies, loadLabels, numbersIn, round, unsupportedMaterial } from "./common";
 
 import { generateJson } from "../shared/gemini";
 
@@ -43,7 +43,7 @@ async function main() {
 
   for (let i = 0; i < labels.length; i++) {
     const label = labels[i];
-    const photo = path.join(PHOTOS, label.file);
+    const photo = path.join(EVAL_PHOTOS, label.file);
     const card = await naiveCard(photo);
     const text = [card.title, card.description, ...Object.values(card.specs)].join(" ");
 

@@ -5,7 +5,7 @@ import type { CardResult } from "../shared/types";
 
 export const EVAL = path.join(process.cwd(), "eval");
 export const CARDS = path.join(process.cwd(), "fixtures", "cards");
-export const PHOTOS = path.join(process.cwd(), "fixtures", "photos");
+export const EVAL_PHOTOS = path.join(process.cwd(), "fixtures", "eval_photos");
 
 export interface Label {
   file: string;

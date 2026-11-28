@@ -4,6 +4,7 @@ import path from "node:path";
 export const ROOT = process.cwd(); // solution/
 export const FIXTURES = path.join(ROOT, "fixtures");
 export const PHOTOS = path.join(FIXTURES, "photos");
+export const EVAL_PHOTOS = path.join(FIXTURES, "eval_photos");
 export const CARDS_DIR = path.join(FIXTURES, "cards");
 export const EVAL_DIR = path.join(ROOT, "eval");
 

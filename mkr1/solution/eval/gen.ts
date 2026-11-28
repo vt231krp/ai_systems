@@ -5,7 +5,7 @@
  */
 import fs from "node:fs/promises";
 import path from "node:path";
-import { PHOTOS } from "../shared/config";
+import { EVAL_PHOTOS } from "../shared/config";
 import { writeCsv } from "../shared/exportCsv";
 import { generate } from "../shared/pipeline";
 import type { CardResult } from "../shared/types";
@@ -18,18 +18,20 @@ const arg = (name: string, fallback: number) => {
 
 const limit = arg("limit", 0);
 const delay = arg("delay", 2500);
+const dirArg = args.indexOf("--dir");
+const dir = dirArg >= 0 ? args[dirArg + 1] : EVAL_PHOTOS;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
-  let files = (await fs.readdir(PHOTOS)).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort();
+  let files = (await fs.readdir(dir)).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort();
   if (limit) files = files.slice(0, limit);
 
   const results: CardResult[] = [];
   const previous: string[] = [];
 
   for (let i = 0; i < files.length; i++) {
-    const file = path.join(PHOTOS, files[i]);
+    const file = path.join(dir, files[i]);
     const started = performance.now();
     try {
       const result = await generate(file, { previous });
